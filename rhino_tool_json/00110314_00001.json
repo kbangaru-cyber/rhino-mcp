@@ -1,0 +1,1 @@
+[{"tool":"rhino_create_circle","params":{"center":[0.0,0.0,0.0],"radius":0.0195,"normal":[0.0,0.0,1.0]},"ref":"circle_1"},{"tool":"rhino_create_extrusion","params":{"curve_guid":"$ref:circle_1","direction":[0.0,0.0,1.0],"distance":0.05},"ref":"extr_2"},{"tool":"rhino_cap_planar_holes","params":{"guid":"$ref:extr_2"},"ref":"solid_3"}]

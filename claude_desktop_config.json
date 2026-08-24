@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "rhino": {
+      "command": "uv",
+      "args": ["--directory", "/ABSOLUTE/PATH/TO/Rhino_MCP", "run", "rhino-mcp"],
+      "env": {
+        "RHINO_MCP_HOST": "127.0.0.1",
+        "RHINO_MCP_PORT": "9876",
+        "RHINO_MCP_TIMEOUT": "30"
+      }
+    }
+  }
+}

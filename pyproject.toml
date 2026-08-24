@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rhino-mcp"
+version = "2.0.0"
+description = "Professional-grade MCP server for Rhino 3D -- 90+ tools for AI-driven 3D modeling, analysis, diagnostics, and Grasshopper integration"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "STUDIO.COMPUTE" },
+]
+keywords = [
+    "mcp", "rhino", "rhino3d", "grasshopper", "cad", "3d-modeling",
+    "claude", "ai", "model-context-protocol", "nurbs", "brep",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+rhino-mcp = "rhino_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/STUDIO-COMPUTE/Rhino_MCP"
+Repository = "https://github.com/STUDIO-COMPUTE/Rhino_MCP"
+Issues = "https://github.com/STUDIO-COMPUTE/Rhino_MCP/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rhino_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["rhino_mcp", "rhino", "README.md", "LICENSE"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
