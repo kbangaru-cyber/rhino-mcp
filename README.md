@@ -1,6 +1,6 @@
-# RhinoMCP — Professional-Grade MCP Server for Rhino 3D
+# RhinoMCP: an MCP Server for Rhino 3D
 
-> **90+ tools** for AI-driven 3D modeling, analysis, diagnostics, and Grasshopper integration via the [Model Context Protocol](https://modelcontextprotocol.io/).
+> **105 tools** for AI-driven 3D modeling, analysis, diagnostics, and Grasshopper integration via the [Model Context Protocol](https://modelcontextprotocol.io/).
 
 RhinoMCP connects Claude to Rhino 3D through a comprehensive set of tools covering everything from basic primitives to advanced surface modeling (loft, sweep, revolve), boolean operations, mesh diagnostics, block management, and parametric design with Grasshopper.
 
@@ -15,9 +15,9 @@ RhinoMCP connects Claude to Rhino 3D through a comprehensive set of tools coveri
                                                              └──────────────┘
 ```
 
-**MCP Server** (`rhino_mcp/`) — Python package using FastMCP. Communicates with Claude via stdio and with Rhino via TCP.
+**MCP Server** (`rhino_mcp/`). Python package using FastMCP. Communicates with Claude via stdio and with Rhino via TCP.
 
-**Rhino Listener** (`rhino/listener.py`) — Python script that runs inside Rhino. Opens a TCP server, receives JSON commands, executes them using RhinoCommon/rhinoscriptsyntax, and returns results.
+**Rhino Listener** (`rhino/listener.py`). Python script that runs inside Rhino. Opens a TCP server, receives JSON commands, executes them using RhinoCommon/rhinoscriptsyntax, and returns results.
 
 ## Capabilities
 
@@ -62,7 +62,7 @@ RhinoMCP connects Claude to Rhino 3D through a comprehensive set of tools coveri
 **`create_block`**, **`insert_block`**, **`list_blocks`**, **`explode_block`**
 
 ### User Data (2 tools)
-**`set_user_text`**, **`get_user_text`** — Store metadata, BIM data, costs, etc.
+**`set_user_text`**, **`get_user_text`**: store metadata, BIM data, costs, etc.
 
 ### Layers (6 tools)
 `list_layers`, `create_layer`, `delete_layer`, `set_layer_color`, `set_layer_visibility`, `set_current_layer`
@@ -94,7 +94,7 @@ RhinoMCP connects Claude to Rhino 3D through a comprehensive set of tools coveri
 `gh_run_script`, `gh_set_slider`, `gh_get_outputs`
 
 ### Code Execution (2 tools)
-`run_python`, `run_command` — Full access to rhinoscriptsyntax and RhinoCommon
+`run_python`, `run_command`: full access to rhinoscriptsyntax and RhinoCommon
 
 ### Undo/Redo (2 tools)
 `undo`, `redo`
@@ -179,9 +179,9 @@ Edit `claude_desktop_config.json`:
 
 RhinoMCP includes guided workflow prompts:
 
-- **`model-from-description`** — Structured workflow for creating 3D models from text descriptions
-- **`diagnose-model`** — Systematic approach to finding and fixing model problems
-- **`parametric-design`** — Guide for Grasshopper/parametric workflows
+- **`model-from-description`**: structured workflow for creating 3D models from text descriptions
+- **`diagnose-model`**: systematic approach to finding and fixing model problems
+- **`parametric-design`**: guide for Grasshopper/parametric workflows
 
 ## Resources
 
@@ -246,11 +246,11 @@ The Rhino listener uses `Rhino.RhinoApp.InvokeOnUiThread()` on Rhino 8+ to ensur
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE).
 
 ## Author
 
-**Karthick Raja B G** — [portfolio](https://sites.google.com/view/karthick-raja/home) · [GitHub](https://github.com/kbangaru-cyber)
+**Karthick Raja B G**, [portfolio](https://sites.google.com/view/karthick-raja/home) · [GitHub](https://github.com/kbangaru-cyber)
 
 Related work: [SPIDER](https://github.com/kbangaru-cyber/SPIDER), a Grasshopper plugin for
 computational geometry and spatial analysis.
