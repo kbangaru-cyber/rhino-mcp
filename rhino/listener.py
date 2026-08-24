@@ -2566,7 +2566,7 @@ def start_server():
     print("  RhinoMCP Listener v{}".format(VERSION))
     print("  Listening on {}:{}".format(HOST, PORT))
     print("  Registered handlers: {}".format(handler_count))
-    print("  Ready for MCP connection (Claude, Cursor, etc.)")
+    print("  Ready for MCP connection (Claude)")
     print("=" * 60)
 
     def _accept_loop():

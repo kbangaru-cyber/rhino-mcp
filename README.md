@@ -2,20 +2,20 @@
 
 > **90+ tools** for AI-driven 3D modeling, analysis, diagnostics, and Grasshopper integration via the [Model Context Protocol](https://modelcontextprotocol.io/).
 
-RhinoMCP connects AI agents (Claude, Cursor, etc.) to Rhino 3D through a comprehensive set of tools covering everything from basic primitives to advanced surface modeling (loft, sweep, revolve), boolean operations, mesh diagnostics, block management, and parametric design with Grasshopper.
+RhinoMCP connects Claude to Rhino 3D through a comprehensive set of tools covering everything from basic primitives to advanced surface modeling (loft, sweep, revolve), boolean operations, mesh diagnostics, block management, and parametric design with Grasshopper.
 
 ## Architecture
 
 ```
 ┌────────────────┐   stdio    ┌──────────────┐   TCP/JSON    ┌──────────────┐
-│  Claude Desktop│◄──────────►│  rhino_mcp   │◄─────────────►│    Rhino 3D  │
-│  Cursor / IDE  │   (MCP)    │  (Python)    │  localhost:   │  listener.py │
-│  Any MCP Client│            │  server.py   │    9876       │  (inside     │
+│ Claude Desktop │◄──────────►│  rhino_mcp   │◄─────────────►│    Rhino 3D  │
+│                │   (MCP)    │  (Python)    │  localhost:   │  listener.py │
+│                │            │  server.py   │    9876       │  (inside     │
 └────────────────┘            └──────────────┘               │   Rhino)     │
                                                              └──────────────┘
 ```
 
-**MCP Server** (`rhino_mcp/`) — Python package using FastMCP. Communicates with AI clients via stdio and with Rhino via TCP.
+**MCP Server** (`rhino_mcp/`) — Python package using FastMCP. Communicates with Claude via stdio and with Rhino via TCP.
 
 **Rhino Listener** (`rhino/listener.py`) — Python script that runs inside Rhino. Opens a TCP server, receives JSON commands, executes them using RhinoCommon/rhinoscriptsyntax, and returns results.
 
@@ -135,11 +135,11 @@ In Rhino:
   RhinoMCP Listener v2.0.0
   Listening on 127.0.0.1:9876
   Registered handlers: 90
-  Ready for MCP connection (Claude, Cursor, etc.)
+  Ready for MCP connection (Claude)
 ============================================================
 ```
 
-### 3. Configure your AI client
+### 3. Configure Claude Desktop
 
 #### Claude Desktop
 
@@ -155,25 +155,6 @@ Edit `claude_desktop_config.json`:
         "RHINO_MCP_HOST": "127.0.0.1",
         "RHINO_MCP_PORT": "9876",
         "RHINO_MCP_TIMEOUT": "30"
-      }
-    }
-  }
-}
-```
-
-#### Cursor
-
-Create `.cursor/mcp.json` in your project root:
-
-```json
-{
-  "mcpServers": {
-    "rhino": {
-      "command": "uv",
-      "args": ["--directory", "/ABSOLUTE/PATH/TO/Rhino_MCP", "run", "rhino-mcp"],
-      "env": {
-        "RHINO_MCP_HOST": "127.0.0.1",
-        "RHINO_MCP_PORT": "9876"
       }
     }
   }

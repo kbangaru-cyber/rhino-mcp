@@ -4,7 +4,7 @@ rhino_mcp.server
 
 Professional-grade MCP server for Rhino 3D.
 
-Exposes 90+ tools for controlling Rhino through AI agents (Claude, Cursor, etc.),
+Exposes 90+ tools for controlling Rhino through Claude,
 covering geometry creation, advanced surface modeling (loft, sweep, revolve),
 transformations, booleans, layers, materials, analysis, diagnostics,
 Grasshopper integration, block/instance management, and more.

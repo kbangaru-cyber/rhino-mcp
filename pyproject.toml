@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [
-    { name = "STUDIO.COMPUTE" },
+    { name = "Karthick Raja BG" },
 ]
 keywords = [
     "mcp", "rhino", "rhino3d", "grasshopper", "cad", "3d-modeling",
@@ -46,9 +46,9 @@ dev = [
 rhino-mcp = "rhino_mcp.server:main"
 
 [project.urls]
-Homepage = "https://github.com/STUDIO-COMPUTE/Rhino_MCP"
-Repository = "https://github.com/STUDIO-COMPUTE/Rhino_MCP"
-Issues = "https://github.com/STUDIO-COMPUTE/Rhino_MCP/issues"
+Homepage = "https://github.com/kbangaru-cyber/rhino-mcp"
+Repository = "https://github.com/kbangaru-cyber/rhino-mcp"
+Issues = "https://github.com/kbangaru-cyber/rhino-mcp/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["rhino_mcp"]
